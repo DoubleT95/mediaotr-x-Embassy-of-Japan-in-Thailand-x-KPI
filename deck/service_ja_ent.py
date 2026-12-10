@@ -98,7 +98,7 @@ def page_business(n, total):
     return f'''<section class="slide light sv">
   <div class="hd">
     <div class="kicker">FOR BUSINESS · <span>企業向け</span></div>
-    <h1 class="ttl">タイでの事業展開を、現地から支援します。</h1>
+    <h1 class="ttl">御社の「タイ現地担当」になります。</h1>
     <p class="lead">市場調査から商談、事業開始後のフォローまで、日本語で一貫して対応します。</p>
   </div>
   <div class="bz">
@@ -132,7 +132,7 @@ def page_ent(n, total):
     return f'''<section class="slide light sv">
   <div class="hd">
     <div class="kicker">FOR ENTERTAINMENT · <span>エンタメ業界向け</span></div>
-    <h1 class="ttl">タイでのファン拡大と、収益化を支援します。</h1>
+    <h1 class="ttl">タイでのファン拡大を、売上につなげる。</h1>
     <p class="lead">市場調査から現地パートナーとの連携まで、アーティストのタイ展開に伴走します。</p>
   </div>
   <div class="et">
@@ -188,7 +188,7 @@ def page_flow(n, total):
     return f'''<section class="slide light sv">
   <div class="hd">
     <div class="kicker">PROCESS · <span>進め方</span></div>
-    <h1 class="ttl">市場調査を起点に、段階的に進めます。</h1>
+    <h1 class="ttl">調べてから、売る。</h1>
     <p class="lead">現地の情報をもとに、適切な相手と進め方を選びます。</p>
   </div>
   <div class="flow">
