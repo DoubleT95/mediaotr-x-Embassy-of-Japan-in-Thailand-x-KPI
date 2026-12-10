@@ -231,7 +231,7 @@ def page_contact(n, total, label, contact):
 </section>'''
 
 
-def document(title, contact, pages):
+def document(title, contact, pages, css_extra=''):
     return f'''<!doctype html>
 <html lang="ja">
 <head>
@@ -239,7 +239,7 @@ def document(title, contact, pages):
 <title>{title}</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="fonts/service-ja.css">
-<style>{CSS}</style>
+<style>{CSS}{css_extra}</style>
 </head>
 <body>
 {profile_page(contact)}
