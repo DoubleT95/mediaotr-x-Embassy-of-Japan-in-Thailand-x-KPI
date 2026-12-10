@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Service deck for entertainment clients (4 pages) in Man City sky blue, black and white:
-profile, business services, entertainment services, how I work.
+"""Service deck for entertainment clients (5 pages) in Man City sky blue, black and white:
+profile, business services, entertainment services, approach (PDCA balance), process.
 
   python3 service_ja_ent.py          # writes service_ja_ent.html
   python3 service_ja_ent.py --font   # also rebuilds the font subset (see service_ja.py)
@@ -63,6 +63,29 @@ CSS = """
   .band .ki { width: 48px; height: 48px; flex: none; background: var(--sky); color: var(--ink); padding: 11px; }
   .band .tx b { display: block; font-weight: 800; font-size: 17px; color: #fff; }
   .band .tx span { display: block; margin-top: 4px; font-size: 13px; color: #A9B1BA; }
+
+  /* approach: PDCA balance, three illustrative mini charts */
+  .sty3 { position: absolute; left: 64px; top: 204px; width: 1152px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .sty { background: var(--panel); padding: 26px 28px; }
+  .sty.me { background: var(--ink); color: #fff; }
+  .sty i { display: block; font: 700 11px/1 'Sarabun', sans-serif; font-style: normal; letter-spacing: .22em; color: var(--g2); }
+  .sty.me i { color: var(--sky); }
+  .sty .stn { margin-top: 8px; font-weight: 800; font-size: 19px; line-height: 1.3; }
+  .pdca { margin-top: 24px; }
+  .bars { height: 132px; display: grid; grid-template-columns: repeat(4, 1fr); align-items: end; justify-items: center; border-bottom: 1.5px solid #B8C3CD; }
+  .bars span { display: block; width: 40px; background: #CDD6DF; }
+  .bars span.em { background: var(--ink); }
+  .lbls { display: grid; grid-template-columns: repeat(4, 1fr); justify-items: center; margin-top: 9px; }
+  .lbls b { font: 700 15px/1 'Sarabun', sans-serif; color: var(--g2); }
+  .lbls b.em { color: var(--tx); }
+  .sty.me .bars { border-bottom-color: #3A4047; }
+  .sty.me .bars span { background: #3A4047; }
+  .sty.me .bars span.em { background: var(--sky); }
+  .sty.me .lbls b { color: #7D8690; }
+  .sty.me .lbls b.em { color: #fff; }
+  .sty .cap { margin-top: 22px; font-weight: 700; font-size: 16px; line-height: 1.4; }
+  .sty .cap2 { margin-top: 4px; font-size: 13px; line-height: 1.5; color: var(--g2); }
+  .sty.me .cap2 { color: #A9B1BA; }
 """
 
 
@@ -75,8 +98,8 @@ def page_business(n, total):
     return f'''<section class="slide light sv">
   <div class="hd">
     <div class="kicker">FOR BUSINESS · <span>企業向け</span></div>
-    <h1 class="ttl">御社の「タイ現地担当」になります。</h1>
-    <p class="lead">市場リサーチから商談、事業開始後のフォローまで。日本語でまとめて対応します。</p>
+    <h1 class="ttl">タイでの事業展開を、現地から支援します。</h1>
+    <p class="lead">市場調査から商談、事業開始後のフォローまで、日本語で一貫して対応します。</p>
   </div>
   <div class="bz">
     {card('01', 'target', 'SALES', '営業支援', '市場リサーチから商談まで', [
@@ -90,9 +113,9 @@ def page_business(n, total):
         ('headset', 'タイ側とのやりとりの窓口'),
         ('file-text', '訪問結果・進捗のご報告')])}
     {card('03', 'network', 'PARTNER', '現地パートナー・外注管理', 'タイ側の実務を、まとめて管理', [
-        ('map-pin', '現地での代理訪問・打ち合わせ'),
-        ('scan-eye', '現地視察・現場確認'),
         ('users', '協力会社・外注先の手配・管理'),
+        ('hand-coins', 'パートナーとの価格交渉・予算管理'),
+        ('map-pin', '現地視察・代理訪問'),
         ('file-check', 'タイ語書類の確認・資料準備')])}
   </div>
   <div class="note">{icon('info', 'ic ni')}<span>※ 営業代行は、当方で市場リサーチを実施した案件に限り承ります。</span></div>
@@ -109,8 +132,8 @@ def page_ent(n, total):
     return f'''<section class="slide light sv">
   <div class="hd">
     <div class="kicker">FOR ENTERTAINMENT · <span>エンタメ業界向け</span></div>
-    <h1 class="ttl">タイでのファン拡大を、売上につなげる。</h1>
-    <p class="lead">アーティストのタイ展開を、現地から支えます。</p>
+    <h1 class="ttl">タイでのファン拡大と、収益化を支援します。</h1>
+    <p class="lead">市場調査から現地パートナーとの連携まで、アーティストのタイ展開に伴走します。</p>
   </div>
   <div class="et">
     {col('target', 'SALES', '営業支援', [
@@ -131,6 +154,31 @@ def page_ent(n, total):
 </section>'''
 
 
+def page_approach(n, total):
+    em = lambda k: ' class="em"' if k in 'PA' else ''
+
+    def style(cls, en, ja, vals, cap, sub):
+        bars = ''.join(f'<span{em(k)} style="height:{round(v * 132)}px"></span>' for k, v in zip('PDCA', vals))
+        lbls = ''.join(f'<b{em(k)}>{k}</b>' for k in 'PDCA')
+        return (f'<div class="sty{cls}"><i>{en}</i><div class="stn">{ja}</div>'
+                f'<div class="pdca"><div class="bars">{bars}</div><div class="lbls">{lbls}</div></div>'
+                f'<div class="cap">{cap}</div><div class="cap2">{sub}</div></div>')
+    return f'''<section class="slide light sv">
+  <div class="hd">
+    <div class="kicker">APPROACH · <span>仕事の考え方</span></div>
+    <h1 class="ttl">日本の確実さと、タイのスピードを両立します。</h1>
+    <p class="lead">PDCAのうち、P（計画）とA（改善）のバランスを重視しています。</p>
+  </div>
+  <div class="sty3">
+    {style('', 'THAI STYLE', 'タイ企業に多い進め方', (.2, .55, .55, .95), 'まず動いて、走りながら直す', 'スピードは速いが、方針がブレやすい')}
+    {style('', 'JAPANESE STYLE', '日本企業に多い進め方', (.95, .55, .55, .2), '綿密に計画し、計画どおり進める', '確実だが、軌道修正に時間がかかる')}
+    {style(' me', 'MY STYLE', '私の進め方', (.75, .55, .55, .75), '必要な計画を立て、素早く修正する', '日本側は安心でき、タイ側は動きやすい')}
+  </div>
+  <div class="note">{icon('info', 'ic ni')}<span>※ 一般的な傾向を簡略化したイメージです。</span></div>
+  {foot(n, total, LABEL)}
+</section>'''
+
+
 def page_flow(n, total):
     feats = [('languages', '日本語・タイ語', 'どちらでも対応'),
              ('video', 'オンライン・対面', '日本からのご相談もOK'),
@@ -139,9 +187,9 @@ def page_flow(n, total):
                    for a, b, c in feats)
     return f'''<section class="slide light sv">
   <div class="hd">
-    <div class="kicker">HOW I WORK · <span>進め方</span></div>
-    <h1 class="ttl">調べてから、売る。</h1>
-    <p class="lead">まず現地の声を集めてから、確度の高い相手にアプローチします。</p>
+    <div class="kicker">PROCESS · <span>進め方</span></div>
+    <h1 class="ttl">市場調査を起点に、段階的に進めます。</h1>
+    <p class="lead">現地の情報をもとに、適切な相手と進め方を選びます。</p>
   </div>
   <div class="flow">
     {s.step('messages-square', '01', 'ヒアリング', 'ご要望・目標の確認')}
@@ -158,7 +206,7 @@ def page_flow(n, total):
 
 def build():
     s.write('service_ja_ent.html', s.document('辰巳 貴廣 — サービス紹介資料', s.own_contact(), [
-        page_business(2, 4), page_ent(3, 4), page_flow(4, 4)], CSS))
+        page_business(2, 5), page_ent(3, 5), page_approach(4, 5), page_flow(5, 5)], CSS))
 
 
 if __name__ == '__main__':
