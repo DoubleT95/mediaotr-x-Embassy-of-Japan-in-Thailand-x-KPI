@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>辰巳 貴廣 — サービス紹介資料（BMSG様向け）</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="fonts/service-ja.css">
+<style>
+  .slide.dark  { --bg: #0E1013; --panel: #0B1A22; --tx: #F3F5F7; --g1: #C3C9D0; --g2: #8D96A0; --line: #262C33; --blue: #5DB9EE; --chip: #10202B; }
+  .slide.light { --bg: #FFFFFF; --panel: #EFF5F9; --tx: #111418; --g1: #454B53; --g2: #7A828B; --line: #E1E6EA; --blue: #1A7BBE; --chip: #EAF4FB; }
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #777; }
+  body { font-family: 'NSJP Service', 'Sarabun', sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { width: 1280px; height: 720px; position: relative; overflow: hidden; background: var(--bg); color: var(--tx); page-break-after: always; break-after: page; }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .slide::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--blue); }
+  .nw { white-space: nowrap; }
+
+  .main { position: absolute; left: 64px; top: 46px; width: 800px; }
+  .kicker { font: 600 12px/1 'Sarabun', sans-serif; letter-spacing: .2em; color: var(--blue); }
+  .kicker span { font-family: 'NSJP Service', sans-serif; letter-spacing: .1em; }
+  .name { margin-top: 20px; display: flex; align-items: baseline; gap: 18px; }
+  .name b { font-weight: 700; font-size: 54px; line-height: 1; letter-spacing: .06em; }
+  .name span { font: 600 18px/1 'Sarabun', sans-serif; letter-spacing: .16em; color: var(--g2); }
+  .role { margin-top: 14px; font-weight: 700; font-size: 22px; line-height: 1.3; color: var(--blue); }
+  .chips { margin-top: 12px; display: flex; gap: 8px; }
+  .chips span { background: var(--chip); border-left: 3px solid var(--blue); padding: 7px 12px; font-size: 13.5px; line-height: 1.2; color: var(--tx); }
+  .chips span b { font-weight: 700; }
+  .sum { margin-top: 16px; font-size: 14.5px; line-height: 1.7; color: var(--g1); max-width: 790px; }
+  .sum b { color: var(--tx); font-weight: 700; }
+
+  .stats { margin-top: 16px; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stats div { padding: 10px 0 10px 18px; font-size: 13px; line-height: 1.35; color: var(--g2); }
+  .stats div:first-child { padding-left: 0; }
+  .stats div + div { border-left: 1px solid var(--line); }
+  .stats b { display: block; font: 200 40px/1 'Sarabun', sans-serif; color: var(--tx); }
+  .stats b small { font-size: 15px; font-weight: 500; color: var(--g2); margin-left: 3px; font-family: 'NSJP Service', sans-serif; }
+  .stats .hl b { color: var(--blue); font-weight: 300; }
+  .stats .hl { color: var(--tx); font-weight: 500; }
+
+  .two { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+  .col .h { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; border-bottom: 2px solid var(--tx); }
+  .col .h b { font-weight: 800; font-size: 17px; }
+  .col .h span { font: 700 10.5px/1 'Sarabun', sans-serif; letter-spacing: .16em; color: var(--blue); }
+  .it { display: grid; grid-template-columns: 38px 1fr; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .it i { font: 200 24px/1.05 'Sarabun', sans-serif; font-style: normal; color: var(--blue); }
+  .it b { display: block; font-weight: 700; font-size: 15.5px; line-height: 1.35; }
+  .it span { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.5; color: var(--g2); }
+
+  .side { position: absolute; right: 0; top: 0; bottom: 0; width: 376px; background: var(--panel); }
+  .side .ph { height: 252px; background: #5F6B76; overflow: hidden; }
+  .side .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; display: block; }
+  .side .sb { padding: 18px 28px 0; }
+  .side .h2 { font-weight: 800; font-size: 14px; display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 6px; border-bottom: 1px solid var(--line); margin-bottom: 2px; }
+  .side .h2 span { font: 700 10px/1 'Sarabun', sans-serif; letter-spacing: .16em; color: var(--blue); }
+  .side .h2 + * { }
+  .side .cr { display: grid; grid-template-columns: 56px 1fr; padding: 5px 0; }
+  .side .cr i { font-style: normal; font: 600 12px/1.35 'Sarabun', 'NSJP Service', sans-serif; color: var(--blue); }
+  .side .cr i small { display: block; font-family: 'NSJP Service', sans-serif; font-size: 11px; font-weight: 500; color: var(--g2); }
+  .side .cr b { display: block; font-weight: 700; font-size: 13px; line-height: 1.35; }
+  .side .cr span { display: block; font-size: 11.5px; line-height: 1.4; color: var(--g2); }
+  .side .gap { height: 10px; }
+  .side .ct { position: absolute; left: 28px; right: 28px; bottom: 20px; padding-top: 10px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 12px; color: var(--g2); }
+  .side .ct b { color: var(--tx); font: 600 12.5px/1 'Sarabun', sans-serif; }
+
+  /* ---- service pages ---- */
+  .ic { display: block; width: 100%; height: 100%; }
+  .sv .hd { position: absolute; left: 64px; top: 46px; width: 1152px; }
+  .sv .ttl { margin-top: 18px; font-weight: 800; font-size: 36px; line-height: 1.25; letter-spacing: .02em; }
+  .sv .lead { margin-top: 10px; font-size: 15px; line-height: 1.6; color: var(--g1); }
+  .sv .foot { position: absolute; left: 64px; right: 64px; bottom: 24px; display: flex; justify-content: space-between;
+              padding-top: 10px; border-top: 1px solid var(--line); font: 600 10.5px/1 'Sarabun', sans-serif; letter-spacing: .18em; color: var(--g2); }
+  .sv .foot em { font-style: normal; font-family: 'NSJP Service', sans-serif; font-weight: 500; letter-spacing: .08em; }
+  .sv .note { position: absolute; left: 64px; right: 64px; bottom: 66px; display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--g2); }
+  .sv .note .ni { width: 16px; height: 16px; flex: none; color: var(--blue); }
+  .sv .note span + .ni { margin-left: 22px; }
+
+  /* services */
+  .cards { position: absolute; left: 64px; top: 196px; width: 1152px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card { background: var(--panel); border-top: 4px solid var(--blue); padding: 30px 30px 20px; }
+  .ctop { display: flex; justify-content: space-between; align-items: flex-start; }
+  .cico { width: 58px; height: 58px; background: var(--blue); color: #fff; padding: 14px; }
+  .cnum { font: 200 46px/1 'Sarabun', sans-serif; color: #B3C6D4; }
+  .clab { margin-top: 22px; font: 700 12px/1 'Sarabun', sans-serif; letter-spacing: .22em; color: var(--blue); }
+  .cname { margin-top: 8px; font-weight: 800; font-size: 25px; line-height: 1.25; }
+  .csub { margin-top: 6px; font-size: 13.5px; color: var(--g2); }
+  .citems { list-style: none; margin-top: 20px; border-top: 1px solid #D3DFE8; }
+  .citems li { display: flex; align-items: center; gap: 12px; padding: 15px 0; border-bottom: 1px solid #D3DFE8; font-weight: 600; font-size: 15.5px; line-height: 1.35; }
+  .citems li:last-child { border-bottom: 0; }
+  .citems .li { width: 22px; height: 22px; flex: none; color: var(--blue); }
+  .sv sup { font-size: 11px; color: var(--blue); margin-left: 1px; }
+
+  /* flow + results */
+  .flow { position: absolute; left: 64px; top: 202px; width: 1152px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 38px; }
+  .step { position: relative; text-align: center; }
+  .sico { width: 84px; height: 84px; margin: 0 auto; background: var(--panel); color: var(--blue); padding: 22px; }
+  .step.key .sico { background: var(--blue); color: #fff; }
+  .step .sn { margin-top: 16px; font: 700 11px/1 'Sarabun', sans-serif; letter-spacing: .2em; color: var(--blue); }
+  .step b { display: block; margin-top: 8px; font-weight: 800; font-size: 18px; }
+  .step span { display: block; margin-top: 6px; font-size: 13px; color: var(--g2); }
+  .step:not(:last-child)::after { content: ""; position: absolute; top: 42px; left: 154px; width: 128px; border-top: 1.5px solid #B3C6D4; }
+  .step:not(:last-child)::before { content: ""; position: absolute; top: 38px; left: 273px; width: 8px; height: 8px;
+                                   border-top: 1.5px solid #B3C6D4; border-right: 1.5px solid #B3C6D4; transform: rotate(45deg); }
+  .res { position: absolute; left: 64px; top: 446px; width: 1152px; }
+  .rh { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; border-bottom: 2px solid var(--tx); }
+  .rh b { font-weight: 800; font-size: 17px; }
+  .rh span { font: 700 10.5px/1 'Sarabun', sans-serif; letter-spacing: .16em; color: var(--blue); }
+  .rgrid { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); }
+  .rgrid > div { display: grid; grid-template-columns: 52px 1fr; column-gap: 18px; align-items: center; padding: 22px 0 20px 26px; }
+  .rgrid > div:first-child { padding-left: 0; }
+  .rgrid > div + div { border-left: 1px solid var(--line); }
+  .rgrid .ri { grid-row: span 2; width: 52px; height: 52px; background: var(--panel); color: var(--blue); padding: 13px; }
+  .rgrid b { font: 200 44px/1 'Sarabun', sans-serif; }
+  .rgrid b small { font: 500 16px/1 'NSJP Service', sans-serif; color: var(--g2); margin-left: 3px; }
+  .rgrid b small.pre { margin: 0 3px 0 0; }
+  .rgrid span { margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--g2); }
+
+  /* contact */
+  .sv.ct .hd { width: 760px; }
+  .tiles { position: absolute; left: 64px; top: 292px; width: 776px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .tile { background: var(--panel); padding: 22px 22px 20px; }
+  .tile .ti { width: 48px; height: 48px; background: var(--blue); color: #fff; padding: 12px; }
+  .tile b { display: block; margin-top: 16px; font-weight: 800; font-size: 17px; }
+  .tile span { display: block; margin-top: 4px; font-size: 13px; color: var(--g2); }
+  .mailrow { position: absolute; left: 64px; top: 490px; width: 776px; display: flex; align-items: center; gap: 16px;
+             padding: 18px 0; border-top: 2px solid var(--tx); border-bottom: 1px solid var(--line); }
+  .mailrow .mi { width: 28px; height: 28px; flex: none; color: var(--blue); }
+  .mailrow b { font: 600 26px/1 'Sarabun', sans-serif; letter-spacing: .02em; }
+  .mailrow b.jp { font: 700 19px/1.3 'NSJP Service', sans-serif; letter-spacing: .02em; }
+  .mailrow span { margin-left: auto; font-size: 13px; color: var(--g2); }
+  .cside { position: absolute; right: 0; top: 0; bottom: 0; width: 376px; background: var(--panel); }
+  .cside .cph { height: 452px; background: #5F6B76; overflow: hidden; }
+  .cside .cph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; display: block; }
+  .cside .cnm { padding: 28px 32px 0; }
+  .cside .cnm b { display: block; font-weight: 700; font-size: 30px; letter-spacing: .06em; }
+  .cside .cnm i { display: block; margin-top: 8px; font: 600 13px/1 'Sarabun', sans-serif; font-style: normal; letter-spacing: .16em; color: var(--g2); }
+  .cside .cnm em { display: block; margin-top: 14px; font-style: normal; font-weight: 700; font-size: 16px; color: var(--blue); }
+  .cside .loc { position: absolute; left: 32px; right: 32px; bottom: 24px; display: flex; align-items: center; gap: 8px;
+                padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--g1); }
+  .cside .loc .pi { width: 16px; height: 16px; color: var(--blue); }
+  .sv.ct .foot { right: 440px; }
+
+  /* client page: three columns of icon tiles */
+  .g3 { position: absolute; left: 64px; top: 196px; width: 1152px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .gh { display: flex; align-items: center; gap: 14px; padding-bottom: 12px; border-bottom: 2px solid var(--tx); margin-bottom: 2px; }
+  .gico { width: 46px; height: 46px; flex: none; background: var(--blue); color: #fff; padding: 11px; }
+  .gh i { display: block; font: 700 11px/1 'Sarabun', sans-serif; font-style: normal; letter-spacing: .22em; color: var(--blue); }
+  .gh b { display: block; margin-top: 6px; font-weight: 800; font-size: 19px; }
+  .bt { display: flex; align-items: center; gap: 16px; background: var(--panel); padding: 22px 20px; margin-top: 12px; }
+  .bt .bi { width: 46px; height: 46px; flex: none; background: #fff; color: var(--blue); padding: 11px; }
+  .bt b { display: block; font-weight: 700; font-size: 16px; line-height: 1.3; }
+  .bt span { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.4; color: var(--g2); }
+</style>
+</head>
+<body>
+<section class="slide light">
+  <div class="main">
+    <div class="kicker">PROFILE · <span>自己紹介</span></div>
+    <div class="name"><b>辰巳 貴廣</b><span>TAKAHIRO TATSUMI</span></div>
+    <div class="role">日タイ事業コーディネーター</div>
+    <div class="chips"><span><b>MEDIATOR CO., LTD.</b>（THAIBIZ）事業開発チーム Senior Account Executive</span></div>
+    <div class="sum">日本とタイにルーツを持つ者として培った<b>言語力・文化理解・現地ネットワーク</b>を活かし、両国の企業・団体を、<br>市場調査から長く続くパートナーシップづくりまでサポートしています。</div>
+
+    <div class="stats">
+      <div><b>15<small>年</small></b>日本で生活</div>
+      <div><b>16<small>年</small></b>タイで生活</div>
+      <div class="hl"><b>7<small>年</small></b>日タイ間の実務経験</div>
+    </div>
+
+    <div class="two">
+      <div class="col">
+        <div class="h"><b>できること</b><span>WHAT I CAN DO</span></div>
+        <div class="it"><i>01</i><div><b>現地有力企業の発掘・アポイント獲得</b><span>タイ語ネイティブとして、現地企業へ直接アプローチ</span></div></div>
+        <div class="it"><i>02</i><div><b>商談同席・通訳・折衝サポート</b><span>双方の意図を正確に伝え、合意形成まで伴走</span></div></div>
+        <div class="it"><i>03</i><div><b>文化・商習慣の理解アドバイス</b><span>日タイ両国で育った経験から、すれ違いを未然に防ぐ</span></div></div>
+        <div class="it"><i>04</i><div><b>継続的な関係構築・フォロー</b><span>商談後も現地で関係を育て、長期的な成果へ</span></div></div>
+      </div>
+      <div class="col">
+        <div class="h"><b>現在の業務</b><span>NOW AT MEDIATOR</span></div>
+        <div class="it"><i>01</i><div><b>日タイ官民クライアントとの関係構築</b><span>ニーズ分析から提案、成果のフォローまで一貫して担当</span></div></div>
+        <div class="it"><i>02</i><div><b>新規開拓（B2B／B2C）</b><span>ビジネスマッチング・イベントを通じて顧客基盤を拡大</span></div></div>
+        <div class="it"><i>03</i><div><b>日タイ間のコミュニケーション・交渉支援</b><span>言語と文化のギャップを埋め、商談を前に進める</span></div></div>
+        <div class="it"><i>04</i><div><b>THAIBIZを活用したマーケティング・PR</b><span>日系ビジネスメディアで認知と商機を広げる</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="side">
+    <div class="ph"><img src="assets/proposer.png" alt="辰巳 貴廣"></div>
+    <div class="sb">
+      <div class="h2">経歴<span>CAREER</span></div>
+      <div class="cr"><i>2019<small>タイ</small></i><div><b>タイ地場ゼネコン（業務支援）</b><span>日系工場・建築案件の商談・受注（スポット）</span></div></div>
+      <div class="cr"><i>2021<small>日本</small></i><div><b>エレファントストーン株式会社</b><span>経営戦略室・アジアパートナー担当</span></div></div>
+      <div class="cr"><i>2023<small>タイ</small></i><div><b>ElephantStone (Thailand)</b><span>Branch Assistant Chief・支社運営</span></div></div>
+      <div class="cr"><i>現在<small>タイ</small></i><div><b>MEDIATOR CO., LTD.</b><span>Senior Account Executive</span></div></div>
+      <div class="gap"></div>
+      <div class="h2">学歴<span>EDUCATION</span></div>
+      <div class="cr"><i>2019<small>タイ</small></i><div><b>シラパコーン大学</b><span>工学・産業技術学部 機械工学科 卒業</span></div></div>
+      <div class="cr"><i>2021<small>日本</small></i><div><b>カイ日本語スクール</b><span>ビジネスコース 修了</span></div></div>
+      <div class="cr"><i>2026<small>タイ</small></i><div><b>キング・プラチャーティポック研究所</b><span>A-List 第1期 受講中</span></div></div>
+    </div>
+    <div class="ct"><b>TAKAHIRO TATSUMI</b><span>タイ・バンコク</span></div>
+  </div>
+</section>
+<section class="slide light sv">
+  <div class="hd">
+    <div class="kicker">SERVICES · <span>できること</span></div>
+    <h1 class="ttl">御社の「タイ現地担当」になります。</h1>
+    <p class="lead">市場リサーチから営業、フォロー、現地パートナーの管理まで。日本語でまとめて対応します。</p>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="ctop"><span class="cico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></svg></span><span class="cnum">01</span></div><div class="clab">SALES</div><div class="cname">営業支援</div><div class="csub">市場リサーチから商談まで</div><ul class="citems"><li><svg class="ic li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg><span>市場リサーチ・ヒアリング</span></li><li><svg class="ic li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="m9 15 2 2 4-4" /></svg><span>アポイント取得・営業代行<sup>※</sup></span></li><li><svg class="ic li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3" /> <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /> <path d="m21 3 1 11h-2" /> <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /> <path d="M3 4h8" /></svg><span>商談同席・交渉</span></li></ul></div>
+    <div class="card"><div class="ctop"><span class="cico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762" /></svg></span><span class="cnum">02</span></div><div class="clab">CRM</div><div class="cname">関係づくり・フォロー</div><div class="csub">契約後も、長く続く関係へ</div><ul class="citems"><li><svg class="ic li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg><span>商談後のフォロー窓口</span></li><li><svg class="ic li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" /></svg><span>日タイ間の期待値調整</span></li><li><svg class="ic li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg><span>定期的な進捗報告</span></li></ul></div>
+    <div class="card"><div class="ctop"><span class="cico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1" /> <rect x="2" y="16" width="6" height="6" rx="1" /> <rect x="9" y="2" width="6" height="6" rx="1" /> <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /> <path d="M12 12V8" /></svg></span><span class="cnum">03</span></div><div class="clab">PARTNER</div><div class="cname">現地パートナー・外注管理</div><div class="csub">タイ側の実務を、まとめて管理</div><ul class="citems"><li><svg class="ic li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></svg><span>協力会社・外注先の選定・手配</span></li><li><svg class="ic li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg><span>現地視察・代理訪問</span></li><li><svg class="ic li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m9 14 2 2 4-4" /></svg><span>進行管理・タイ語書類の確認</span></li></ul></div>
+  </div>
+  <div class="note"><svg class="ic ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></svg><span>※ 営業代行は、当方で市場リサーチを実施した案件に限り承ります。</span></div>
+  <div class="foot"><span>TAKAHIRO TATSUMI · <em>サービス紹介資料（BMSG様向け）</em></span><span>02 / 05</span></div>
+</section>
+<section class="slide light sv">
+  <div class="hd">
+    <div class="kicker">FOR BMSG · <span>ご支援内容</span></div>
+    <h1 class="ttl">タイでのファン拡大を、売上につなげる。</h1>
+    <p class="lead">HANAのタイ展開を、現地から支えます。</p>
+  </div>
+  <div class="g3">
+    <div><div class="gh"><span class="gico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></svg></span><div><i>SALES</i><b>営業支援</b></div></div><div class="bt"><span class="bi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg></span><div><b>タイ市場・ニーズ調査</b><span>ファン層・需要を現地で確認</span></div></div><div class="bt"><span class="bi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m11 7.601-5.994 8.19a1 1 0 0 0 .1 1.298l.817.818a1 1 0 0 0 1.314.087L15.09 12" /> <path d="M16.5 21.174C15.5 20.5 14.372 20 13 20c-2.058 0-3.928 2.356-6 2s-2.775-3.369-1.5-4.5" /> <circle cx="16" cy="7" r="5" /></svg></span><div><b>出演先の開拓<sup>※</sup></b><span>タイのイベント・企画へ提案</span></div></div><div class="bt"><span class="bi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3" /> <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /> <path d="m21 3 1 11h-2" /> <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /> <path d="M3 4h8" /></svg></span><div><b>スポンサー探し<sup>※</sup></b><span>候補のリストアップ・ご紹介</span></div></div></div>
+    <div><div class="gh"><span class="gico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762" /></svg></span><div><i>CRM</i><b>関係づくり・フォロー</b></div></div><div class="bt"><span class="bi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg></span><div><b>ファンクラブ拡大の企画</b><span>タイで定番の施策で</span></div></div><div class="bt"><span class="bi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.015a3 3 0 0 1 .836 3.216" /> <path d="M14.53 8.849c0-.798.37-1.596 1.755-1.596 1.126 0 1.855-.515 1.855-1.684C18.153 2.948 20.6 2 22 2" /> <path d="M15 2h.01" /> <path d="M21 16h.01" /> <path d="M22 11.764a3 3 0 0 0-4.246.247" /> <path d="M22 7h.01" /> <path d="M3.828 15.828 8.13 20.13" /> <path d="m5.46 11.462 7.001 7" /> <path d="M6 3h.01" /> <path d="M6.591 8.465a1 1 0 0 1 1.585-.249l7.595 7.454a1 1 0 0 1-.341 1.646l-12.134 4.68A1 1 0 0 1 2 20.713L6.54 8.579z" /></svg></span><div><b>ファンイベントの企画</b><span>ファンが集まる場づくり</span></div></div><div class="bt"><span class="bi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg></span><div><b>視察代行・レポート</b><span>現地の様子を日本語で報告</span></div></div></div>
+    <div><div class="gh"><span class="gico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1" /> <rect x="2" y="16" width="6" height="6" rx="1" /> <rect x="9" y="2" width="6" height="6" rx="1" /> <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /> <path d="M12 12V8" /></svg></span><div><i>PARTNER</i><b>現地パートナー・外注管理</b></div></div><div class="bt"><span class="bi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" /> <path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14" /> <path d="M8 6v8" /></svg></span><div><b>インフルエンサー起用</b><span>タイ人インフルエンサーの選定・管理</span></div></div><div class="bt"><span class="bi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12.296 3.464 3.02 3.956" /> <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" /> <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> <path d="m6.18 5.276 3.1 3.899" /></svg></span><div><b>イベント運営・撮影</b><span>タイのパートナー・撮影クルーと</span></div></div><div class="bt"><span class="bi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" /></svg></span><div><b>契約まわりのサポート</b><span>法律事務所のご紹介・書類の確認</span></div></div></div>
+  </div>
+  <div class="note"><svg class="ic ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></svg><span>※ 出演・スポンサーの営業は、市場リサーチ後に進めます。</span><svg class="ic ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></svg><span>契約書の作成・法的判断は、法律事務所が担当します。</span></div>
+  <div class="foot"><span>TAKAHIRO TATSUMI · <em>サービス紹介資料（BMSG様向け）</em></span><span>03 / 05</span></div>
+</section>
+<section class="slide light sv">
+  <div class="hd">
+    <div class="kicker">HOW I WORK · <span>進め方</span></div>
+    <h1 class="ttl">調べてから、売る。</h1>
+    <p class="lead">まず現地の声を集めてから、確度の高い相手にアプローチします。</p>
+  </div>
+  <div class="flow">
+    <div class="step"><div class="sico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /></svg></div><div class="sn">STEP 01</div><b>ヒアリング</b><span>ご要望・目標の確認</span></div>
+    <div class="step key"><div class="sico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg></div><div class="sn">STEP 02</div><b>市場リサーチ</b><span>現地での聞き取り・調査</span></div>
+    <div class="step"><div class="sico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3" /> <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /> <path d="m21 3 1 11h-2" /> <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /> <path d="M3 4h8" /></svg></div><div class="sn">STEP 03</div><b>営業・商談</b><span>アポイント・同席・交渉</span></div>
+    <div class="step"><div class="sico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762" /></svg></div><div class="sn">STEP 04</div><b>フォロー</b><span>関係維持・期待値の調整</span></div>
+    <div class="step"><div class="sico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg></div><div class="sn">STEP 05</div><b>ご報告</b><span>日本語で定期的に報告</span></div>
+  </div>
+  <div class="res">
+    <div class="rh"><b>実績</b><span>TRACK RECORD</span></div>
+    <div class="rgrid">
+      <div><span class="ri"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /></svg></span><b>7<small>年</small></b><span>日タイ間の実務経験</span></div>
+      <div><span class="ri"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /> <path d="m9 13 2 2 4-4" /></svg></span><b><small class="pre">約</small>150<small>件</small></b><span>案件の進行管理（2024年）</span></div>
+      <div><span class="ri"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /></svg></span><b>114<small>%</small></b><span>チームの売上目標達成率（2024年）</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>TAKAHIRO TATSUMI · <em>サービス紹介資料（BMSG様向け）</em></span><span>04 / 05</span></div>
+</section>
+<section class="slide light sv ct">
+  <div class="hd">
+    <div class="kicker">CONTACT · <span>お問い合わせ</span></div>
+    <h1 class="ttl">まずは30分、<br>無料でご相談ください。</h1>
+    <p class="lead">タイでの営業やパートナー探しのお悩みを、お気軽にお聞かせください。</p>
+  </div>
+  <div class="tiles">
+    <div class="tile"><div class="ti"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" /> <rect x="2" y="6" width="14" height="12" rx="2" /></svg></div><b>オンライン</b><span>日本からでもOK</span></div>
+    <div class="tile"><div class="ti"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14" /> <path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /> <path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /> <rect x="3" y="7" width="18" height="4" rx="1" /></svg></div><b>初回30分 無料</b><span>費用はかかりません</span></div>
+    <div class="tile"><div class="ti"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /></svg></div><b>日本語・タイ語</b><span>どちらでも対応</span></div>
+  </div>
+  <div class="mailrow"><svg class="ic mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></svg><b class="jp">本資料の送付元まで、お気軽にご連絡ください。</b></div>
+  <div class="cside">
+    <div class="cph"><img src="assets/proposer.png" alt="辰巳 貴廣"></div>
+    <div class="cnm"><b>辰巳 貴廣</b><i>TAKAHIRO TATSUMI</i><em>日タイ事業コーディネーター</em></div>
+    <div class="loc"><svg class="ic pi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg><span>タイ・バンコク</span></div>
+  </div>
+  <div class="foot"><span>TAKAHIRO TATSUMI · <em>サービス紹介資料（BMSG様向け）</em></span><span>05 / 05</span></div>
+</section>
+</body>
+</html>
