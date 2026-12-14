@@ -3,7 +3,7 @@
 
 Design A: white, Man City sky blue and black.
 Design B: white, black and dark grey, with sky blue only as an accent (darker).
-build() writes the same pages once per design: <name>_a.html and <name>_b.html.
+build() writes the same pages once per design (both unless told otherwise): <name>_a.html and <name>_b.html.
 """
 import service_ja as s
 
@@ -189,6 +189,35 @@ def page_services(n, total, label):
 </section>'''
 
 
+def page_ent(n, total, label, kicker_en, kicker_ja, lead):
+    """Support for the entertainment industry. Only the kicker and the lead name the reader, so a deck
+    for one client and a general deck share the same page."""
+    def col(ic, lab, name, tiles):
+        ts = ''.join(f'<div class="ett"><span class="bi">{icon(a)}</span><div class="tx"><b>{b}</b><span>{c}</span></div></div>'
+                     for a, b, c in tiles)
+        return (f'<div><div class="eth"><span class="gi">{icon(ic)}</span>'
+                f'<div class="tx"><i>{lab}</i><b>{name}</b></div></div>{ts}</div>')
+    return f'''<section class="slide light sv">
+  {head(kicker_en, kicker_ja, 'タイでのファン拡大を、売上につなげる。', lead)}
+  <div class="et">
+    {col('target', 'SALES', '営業支援', [
+        ('search', 'タイ市場・ニーズ調査', 'ファン層・需要を現地で確認'),
+        ('mic-vocal', '出演先の開拓<sup>※</sup>', 'タイのイベント・企画へ提案'),
+        ('handshake', 'スポンサー探し<sup>※</sup>', '候補のリストアップ・ご紹介')])}
+    {col('heart-handshake', 'CRM', '関係づくり・フォロー', [
+        ('heart', 'ファンクラブ拡大の企画', 'タイで定番の施策で'),
+        ('party-popper', 'ファンイベントの企画', 'ファンが集まる場づくり'),
+        ('file-text', '視察代行・レポート', '現地の様子を日本語で報告')])}
+    {col('network', 'PARTNER', '現地パートナー・外注管理', [
+        ('megaphone', 'インフルエンサー起用', 'タイ人インフルエンサーの選定・費用交渉'),
+        ('clapperboard', 'イベント運営・撮影', '現地パートナーの手配・予算管理'),
+        ('scale', '契約まわりのサポート', '法律事務所のご紹介・書類の確認')])}
+  </div>
+  {note('※ 出演・スポンサーの営業は、市場リサーチ後に進めます。', '契約書の作成・法的判断は、法律事務所が担当します。')}
+  {foot(n, total, label)}
+</section>'''
+
+
 def page_approach(n, total, label):
     em = lambda k: ' class="em"' if k in 'PA' else ''
 
@@ -254,7 +283,7 @@ def page_hours(n, total, label, weekend):
 </section>'''
 
 
-def build(name, title, contact, pages):
-    """Write <name>_a.html and <name>_b.html: the same pages in design A and design B."""
-    for key, theme in THEMES.items():
-        s.write(f'{name}_{key}.html', s.document(title, contact, pages, CSS + theme))
+def build(name, title, contact, pages, designs=('a', 'b')):
+    """Write <name>_<design>.html for each design in `designs`: the same pages in each design."""
+    for key in designs:
+        s.write(f'{name}_{key}.html', s.document(title, contact, pages, CSS + THEMES[key]))
